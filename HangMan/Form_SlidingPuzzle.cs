@@ -22,6 +22,7 @@ namespace HangMan
         private string[] SolutionPositions;
         private string[] CurrentPositions;
         private bool isSet = false;
+        private bool isSolved = false;
 
         private class Position
         {
@@ -114,6 +115,8 @@ namespace HangMan
            
             if(Corrects + 1 == SolutionPositions.Length)
             {
+                // Lock the board so the win message is not shown again on every click
+                isSolved = true;
                 MessageBox.Show("You Win!");
             }
         }
@@ -167,6 +170,8 @@ namespace HangMan
 
         void MyButtonHandler(object sender, EventArgs e)
         {
+            // Ignore clicks once the puzzle has been solved
+            if (isSolved) return;
 
             bool isPossible = (
                 ((Button)sender).Location.X == moveButton.Location.X &&

@@ -198,6 +198,8 @@ namespace HangMan
                 if (label.Name != "label1" && label.Name != "label2" && label.Name != "label_Output_Letters")
                 {
                     this.Controls.Remove(label);
+                    // Free the label's window handle and font from the previous round
+                    label.Dispose();
                 }
 
             }
